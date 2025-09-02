@@ -1,0 +1,124 @@
+:root{
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#1c707d;
+  --accent-2:#f3c623;
+  --key:#e9eef6;
+  --op:#dff5f0;
+  --util:#ffeede;
+  --shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#84b3df, var(--bg));
+}
+
+.desk{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.calc-card{
+  width:min(420px, 94vw);
+  background:var(--card);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:auto auto 1fr auto;
+}
+
+.brand{
+  padding:18px 20px 8px;
+  border-bottom:1px solid #eef2f7;
+}
+.app-name{
+  margin:0;
+  font-size:1.1rem;
+  letter-spacing:.5px;
+  color:var(--accent);
+  font-weight:800;
+}
+.tagline{
+  margin:.2rem 0 0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.display-wrap{
+  padding:16px 20px;
+  background:linear-gradient(180deg,#f7fafc,#f1f5f9);
+  border-bottom:1px solid #eef2f7;
+}
+.tape{
+  height:22px;
+  font-size:.8rem;
+  color:var(--muted);
+  text-align:right;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.screen{
+  display:block;
+  font-variant-numeric: tabular-nums;
+  text-align:right;
+  font-size:2.8rem;
+  font-weight:700;
+  line-height:1.1;
+  padding-top:6px;
+  color:#0f172a;
+  min-height:3.2rem;
+}
+
+.keys{
+  display:grid;
+  gap:10px;
+  grid-template-columns: repeat(4, 1fr);
+  padding:18px;
+}
+
+.btn{
+  border:none;
+  background:var(--key);
+  padding:16px;
+  border-radius:16px;
+  font-size:1.2rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .05s ease, filter .15s ease, background .2s ease;
+  user-select:none;
+  outline:none;
+}
+.btn:active{ transform:scale(.98) }
+.btn:hover{ filter:brightness(0.98) }
+
+.btn.op{ background:var(--op); color:#0b5b50; }
+.btn.util{ background:var(--util); color:#7a3e06; }
+.btn.equals{
+  grid-column: 1 / -1;
+  background:linear-gradient(135deg, var(--accent), #2b9aa9);
+  color:white;
+  box-shadow:0 6px 16px rgba(28,112,125,.25);
+}
+.zero{ grid-column: span 2; }
+
+.credit{
+  padding:10px 16px 16px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* small screens */
+@media (max-width:420px){
+  .screen{ font-size:2.2rem }
+}
